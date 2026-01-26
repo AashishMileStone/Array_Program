@@ -72,6 +72,19 @@ const cleanstr = str.toLowerCase().replace(/[^a-z]/g, "");
 }
 document.writeln(isPalindrome("racecar") ? "racecar is a Palindrome number" : "racecar is not a Palindrome nmber ");
 document.writeln("</br></br>");
+
+
+function isPalindromne2(str1){
+  let reversed = "";
+  for(let i = str1.length - 1; i >= 0; i--){
+    reversed += str1[i];
+  }
+  return str1 === reversed;
+}
+isPalindromne2("madam") ? document.writeln("madam is a Palindrome number") : document.writeln("madam is not a Palindrome nmber");
+
+
+
  
 
 // 3: Palindrome Program without using inbuilt function for numbers
@@ -168,3 +181,76 @@ for (let i = 0; i < arrBublesort.length; i++) {
 }
 
 document.writeln("Sorted Array using Bubble Sort: " + arrBublesort + "<br><br>");
+
+'use strict';
+
+
+/*
+ * Complete the 'romanizer' function below.
+ *
+ * The function is expected to return a STRING_ARRAY.
+ * The function accepts INTEGER_ARRAY numbers as parameter.
+ */
+
+function romanizer(num) {
+
+    if(num < 1 || num > 3999){
+        return "Number out of range (1 - 3999)";
+    }
+    
+    const romanMap = [
+        { value : 1000, symbol : "M" },
+        { value : 900, symbol : "CM" },
+        { value : 500, symbol : "D" },
+        { value : 400, symbol : "CD" },
+        { value : 100, symbol : "C" },
+        { value : 90, symbol : "XC" },
+        { value : 50, symbol : "L" },
+        { value : 40, symbol : "XL" },
+        { value : 10, symbol : "X" },
+        { value : 9, symbol : "IX" },
+        { value : 8, symbol : "VIII" },
+        { value : 7, symbol : "VII" },
+        { value : 6, symbol : "VI" },
+        { value : 5, symbol : "V" },
+        { value : 4, symbol : "IV" },
+        { value : 3, symbol : "III" },
+        { value : 2, symbol : "II" },
+        { value : 1, symbol : "I" }
+    ];
+    let result = "";
+    
+    for (let item of romanMap){
+        while (num >= item.value) {
+            result += item.symbol;
+            num -= item.value;
+        }
+    }
+    
+    return result;
+
+}
+
+function romanToArabic(roman) {
+   const romanMap = {
+    I : 1, II : 2, III : 3, IV : 4, V : 5, VI : 6, VII : 7, VIII : 8, IX : 9, X : 10, XL : 40, L : 50, XC : 90, C : 100, CD: 400, D : 500, CM : 900, M : 1000
+   };
+   
+   let total = 0;
+   let Prevalue = 0;
+   
+   for (let i = roman.length - 1; i >= 0; i--){
+    let currentValue = romanMap[roman[i]];
+     
+    if (currentValue < Prevalue) {
+        total -= currentValue;}
+        else {
+            total += currentValue;
+        }
+            Prevalue = currentValue;
+   }
+        return  total; 
+}
+
+    document.writeln("Roman Numeral of 1994 is: " + romanizer(1994) + "<br>");
+    document.writeln("Arabic Number of XL is: " + romanToArabic("XL") + "<br><br>");
