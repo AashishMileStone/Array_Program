@@ -254,3 +254,16 @@ function romanToArabic(roman) {
 
     document.writeln("Roman Numeral of 1994 is: " + romanizer(1994) + "<br>");
     document.writeln("Arabic Number of XL is: " + romanToArabic("XL") + "<br><br>");
+
+
+    // 7: Find the length of string without using inbuilt function
+
+    function findStringLength(str) {
+        let length = 0;
+        for (let i = 0; i < str.length; i++) {
+            length++;
+        }
+        return length;
+    }
+    findStringLength("Aashish");
+    document.writeln("Length of 'Aashish' is: " + "Aashish dfggdsds".length + "<br>");
