@@ -1,12 +1,12 @@
 //  1: Reverse Array using inbuilt function
 
-const arrrev = [1, 2, 3, 4, 5];
-const reverse_arr = arrrev.slice().reverse();
+const seq_arr = [1, 2, 3, 4, 5];
+const reverse_arr = seq_arr.slice().reverse();
 
 document.getElementById("output").innerHTML =
-  "Original: " + arrrev + "<br> Reversed: " + reverse_arr;
+  "Original: "  + seq_arr + "<br> Reversed: " + reverse_arr;
 
-document.writeln("Original Array: " + arrrev + "<br> ");
+document.writeln("Original Array: " + seq_arr + "<br> ");
 document.writeln("Reversed Array: " + reverse_arr + "<br><br>");
 
 
@@ -21,7 +21,7 @@ function reverse_array(){
   }
  document.writeln("Original Array: " +  reverseArr + "<br>");
  document.writeln("Reversed Array: " +  result + "<br><br>");
-}
+}  
 reverse_array(reverseArr);
 
 
@@ -164,7 +164,6 @@ const numbr = 5;
 
 const expectedSumNum = (numbr * (numbr + 1)) / 2;
 const actualSumNum = arrmissing.reduce((a, b) => a + b, 0);
-console.log(expectedSumNum - actualSumNum); // 3
 document.writeln("Missing Number is: " + (expectedSumNum - actualSumNum) + "<br><br>");
 
 
@@ -266,4 +265,33 @@ function romanToArabic(roman) {
         return length;
     }
     findStringLength("Aashish");
-    document.writeln("Length of 'Aashish' is: " + "Aashish dfggdsds".length + "<br>");
+    document.writeln("Length of 'Aashish' is: " + "Aashish dfggdsds".length + "<br><br>");
+
+
+    //  Fibonacci Series using array 
+
+    function fibonacciSeries(n) {
+        let fib = [0, 1];
+        for (let i = 2; i < n; i++) {
+            fib[i] = fib[i - 1] + fib[i - 2];
+        }   
+        return fib;
+    } 
+    document.writeln("Fibonacci Series of 10 terms: " + fibonacciSeries(10) + "<br><br>");
+
+    // Fibonacci Series without using array
+
+function fibonacci(n) {
+  let a = 0, b = 1;
+
+  document.writeln(a);
+  document.writeln(b);
+  for (let i = 2; i < n; i++) {
+    let next = a + b;
+ 
+    document.writeln(next);
+    a = b;
+    b = next;
+  }
+}
+fibonacci(10);
